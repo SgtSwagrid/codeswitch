@@ -25,31 +25,35 @@ scalacOptions ++= Seq(
   "-preview",
 )
 
-/** The version of each part of Annotated Text Format, which must agree. */
-val annotatedTextFormat = "0.4.0"
+def annotatedTextFormat(id: String) =
+  Sources.project("SgtSwagrid/annotated-text-format", id)
 
-// Omnibrowser adds only its own library, so the tests add its testkit.
+def megalingual(id: String) = Sources.project("SgtSwagrid/megalingual", id)
+
+def omnibrowser(id: String) = Sources.project("SgtSwagrid/omnibrowser", id)
+
 // Laminar renders the popup, Megalingual names the languages and offers them,
 // Iris asks a large language model for the translations, and Annotated Text
 // Format finds the passages it quotes, puts translations and hints into the
-// page, and shows their tooltips.
+// page, and shows their tooltips. Each is built from source, as is Omnibrowser,
+// at the commit which `project/sources.properties` pins.
 lazy val `codeswitch` = project
   .in(file("."))
   .enablePlugins(OmnibrowserPlugin, ScalaUnidocPlugin)
+  .dependsOn(
+    Sources.project("SgtSwagrid/iris", "irisProvidersJS"),
+    annotatedTextFormat("annotated-text-format-llmJS"),
+    annotatedTextFormat("annotated-text-format-domJS"),
+    megalingual("megalingual-laminarJS"),
+    megalingual("megalingual-webJS"),
+    omnibrowser("omnibrowser-core"),
+    omnibrowser("omnibrowser-laminar"),
+    omnibrowser("omnibrowser-megalingual"),
+    omnibrowser("omnibrowser-testkit") % Test,
+  )
   .settings(
     packagePrefix := "com.alecdorrington.codeswitch",
-    libraryDependencies ++= Seq(
-      "com.alecdorrington" %% "iris-providers"            % "0.8.0",
-      "com.alecdorrington" %% "annotated-text-format-llm" % annotatedTextFormat,
-      "com.alecdorrington" %% "annotated-text-format-dom" % annotatedTextFormat,
-      "com.alecdorrington" %% "megalingual-laminar"       % "0.6.0",
-      "com.alecdorrington" %% "megalingual-web"           % "0.6.0",
-      "com.alecdorrington" %% "omnibrowser-laminar" % omnibrowserVersion.value,
-      "com.alecdorrington" %% "omnibrowser-megalingual" %
-        omnibrowserVersion.value,
-      "com.alecdorrington" %% "omnibrowser-testkit" % omnibrowserVersion.value %
-        Test,
+    libraryDependencies +=
       "org.typelevel" %% "munit-cats-effect" % "2.2.1" % Test,
-    ),
     ScalaUnidoc / unidoc / scalacOptions ++= Seq("-project", "Codeswitch"),
   )
