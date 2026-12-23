@@ -28,10 +28,13 @@ scalacOptions ++= Seq(
 // My own libraries, each built from source at this commit of its repository
 // (see `Sources`). Omnibrowser's is the one `project/plugins-browser-plugin.sbt`
 // builds its sbt plugin at, and Megalingual's the one Omnibrowser builds.
+// Iris is at 0.8.0 rather than its newest: 0.9.0 gives a value's streams
+// another way and describes schemas by `@prompt`, which the translator is yet
+// to follow.
 val annotatedTextFormatCommit = "9f779af3abf8a259feceec2866e9f3169b21eda6"
-val irisCommit                = "659833a5c25c047fe3dddea67cdc29520411f0ee"
+val irisCommit                = "c2f5e274a1a914aea2281334efee54b6f6781b3f"
 val megalingualCommit         = "113f321c855535b7c729d62081c2648e2267c31b"
-val omnibrowserCommit         = "4e30bab110cbdeeab6794da6f59c6e9ca6df6af7"
+val omnibrowserCommit         = "8c22bc459ac95c942fdeb62e585ca8acab1d5d60"
 
 def annotatedTextFormat(id: String) = Sources.project(
   "SgtSwagrid/annotated-text-format",
