@@ -6,23 +6,14 @@
 addSbtPlugin("com.github.sbt" % "sbt-dynver" % "5.2.0")
 
 // For writing browser plugins with Omnibrowser, and building them for Chrome and Firefox.
-// It brings Scala.js, which compiles them to JavaScript. It is built from source, at the
-// commit which `project/sources.properties` pins Omnibrowser to, and so are Omnibrowser's
-// libraries, which each plugin depends on by reference in its own build, `omnibrowser-core`
-// included (see `Sources`).
+// It brings Scala.js, which compiles them to JavaScript. It is built from source, at this
+// commit of Omnibrowser. Each plugin depends on Omnibrowser's libraries by reference in its
+// own build, `omnibrowser-core` included, where it names this same commit (see `Sources`).
 // https://github.com/SgtSwagrid/omnibrowser
 BareBuildSyntax.dependsOn {
-  val repository = "SgtSwagrid/omnibrowser"
-  val pinned     = file("project/sources.properties")
-  val pins       = new java.util.Properties
-  if (pinned.exists) IO.load(pins, pinned)
-  val pin = Option(pins.getProperty(repository))
-    .map(_.trim)
-    .getOrElse(sys.error(s"$pinned pins $repository to no commit."))
-  val build =
-    if (pin.startsWith("file:")) file(pin.stripPrefix("file:"))
-      .getCanonicalFile
-      .toURI
-    else uri(s"https://github.com/$repository.git#$pin")
-  ProjectRef(build, "sbt-omnibrowser")
+  val commit = "4e30bab110cbdeeab6794da6f59c6e9ca6df6af7"
+  ProjectRef(
+    uri(s"https://github.com/SgtSwagrid/omnibrowser.git#$commit"),
+    "sbt-omnibrowser",
+  )
 }
