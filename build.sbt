@@ -25,31 +25,61 @@ scalacOptions ++= Seq(
   "-preview",
 )
 
-/** The version of each part of Annotated Text Format, which must agree. */
-val annotatedTextFormat = "0.4.0"
+// My own libraries, each built from source at this commit of its repository
+// (see `Sources`). Omnibrowser's is the one `project/plugins-browser-plugin.sbt`
+// builds its sbt plugin at, and Megalingual's the one Omnibrowser builds.
+// Iris is at 0.8.0 rather than its newest: 0.9.0 gives a value's streams
+// another way and describes schemas by `@prompt`, which the translator is yet
+// to follow.
+val annotatedTextFormatCommit = "9f779af3abf8a259feceec2866e9f3169b21eda6"
+val irisCommit                = "c2f5e274a1a914aea2281334efee54b6f6781b3f"
+val megalingualCommit         = "113f321c855535b7c729d62081c2648e2267c31b"
+val omnibrowserCommit         = "8c22bc459ac95c942fdeb62e585ca8acab1d5d60"
 
-// Omnibrowser adds only its own library, so the tests add its testkit.
+def annotatedTextFormat(id: String) = Sources.project(
+  "SgtSwagrid/annotated-text-format",
+  annotatedTextFormatCommit,
+  id,
+)
+
+def megalingual(id: String) = Sources.project(
+  "SgtSwagrid/megalingual",
+  megalingualCommit,
+  id,
+)
+
+def omnibrowser(id: String) = Sources.project(
+  "SgtSwagrid/omnibrowser",
+  omnibrowserCommit,
+  id,
+)
+
 // Laminar renders the popup, Megalingual names the languages and offers them,
 // Iris asks a large language model for the translations, and Annotated Text
 // Format finds the passages it quotes, puts translations and hints into the
-// page, and shows their tooltips.
+// page, and shows their tooltips. Each is built from source, as is Omnibrowser,
+// at the commit given above.
 lazy val `codeswitch` = project
   .in(file("."))
   .enablePlugins(OmnibrowserPlugin, ScalaUnidocPlugin)
+  .dependsOn(
+    Sources.project(
+      "SgtSwagrid/iris",
+      irisCommit,
+      "irisProvidersJS",
+    ),
+    annotatedTextFormat("annotated-text-format-llmJS"),
+    annotatedTextFormat("annotated-text-format-domJS"),
+    megalingual("megalingual-laminarJS"),
+    megalingual("megalingual-webJS"),
+    omnibrowser("omnibrowser-core"),
+    omnibrowser("omnibrowser-laminar"),
+    omnibrowser("omnibrowser-megalingual"),
+    omnibrowser("omnibrowser-testkit") % Test,
+  )
   .settings(
     packagePrefix := "com.alecdorrington.codeswitch",
-    libraryDependencies ++= Seq(
-      "com.alecdorrington" %% "iris-providers"            % "0.8.0",
-      "com.alecdorrington" %% "annotated-text-format-llm" % annotatedTextFormat,
-      "com.alecdorrington" %% "annotated-text-format-dom" % annotatedTextFormat,
-      "com.alecdorrington" %% "megalingual-laminar"       % "0.6.0",
-      "com.alecdorrington" %% "megalingual-web"           % "0.6.0",
-      "com.alecdorrington" %% "omnibrowser-laminar" % omnibrowserVersion.value,
-      "com.alecdorrington" %% "omnibrowser-megalingual" %
-        omnibrowserVersion.value,
-      "com.alecdorrington" %% "omnibrowser-testkit" % omnibrowserVersion.value %
-        Test,
+    libraryDependencies +=
       "org.typelevel" %% "munit-cats-effect" % "2.2.1" % Test,
-    ),
     ScalaUnidoc / unidoc / scalacOptions ++= Seq("-project", "Codeswitch"),
   )

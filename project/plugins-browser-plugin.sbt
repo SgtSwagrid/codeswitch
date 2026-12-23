@@ -6,8 +6,14 @@
 addSbtPlugin("com.github.sbt" % "sbt-dynver" % "5.2.0")
 
 // For writing browser plugins with Omnibrowser, and building them for Chrome and Firefox.
-// It brings Scala.js, which compiles them to JavaScript, and adds only Omnibrowser's
-// library to each plugin, at its own version (`omnibrowserVersion`). Each plugin adds
-// the testkit, and Omnibrowser's other libraries, itself, at that version.
+// It brings Scala.js, which compiles them to JavaScript. It is built from source, at this
+// commit of Omnibrowser. Each plugin depends on Omnibrowser's libraries by reference in its
+// own build, `omnibrowser-core` included, where it names this same commit (see `Sources`).
 // https://github.com/SgtSwagrid/omnibrowser
-addSbtPlugin("com.alecdorrington" % "sbt-omnibrowser" % "0.11.0")
+BareBuildSyntax.dependsOn {
+  val commit = "8c22bc459ac95c942fdeb62e585ca8acab1d5d60"
+  ProjectRef(
+    uri(s"https://github.com/SgtSwagrid/omnibrowser.git#$commit"),
+    "sbt-omnibrowser",
+  )
+}
