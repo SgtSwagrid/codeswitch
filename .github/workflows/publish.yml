@@ -7,8 +7,8 @@ on:
 # Triggered by publishing a GitHub release, whose tag (v*) names the version.
 #
 # The plugin is published to each browser's store once it is listed there,
-# which is done by hand for its first version (see CONTRIBUTING.md). Until then,
-# that store's job is skipped.
+# which is done by hand for its first version (see .github/CONTRIBUTING.md).
+# Until then, that store's job is skipped.
 #
 # Repository variables, naming the plugin's listing in each store:
 #   CHROME_EXTENSION_ID   – its item ID in the Chrome Web Store.
@@ -108,8 +108,7 @@ jobs:
             fi
           done
           shopt -s nullglob
-          # Omnibrowser before 0.6.0 names the package for Chromium -chrome.zip.
-          package=(*-chromium.zip *-chrome.zip)
+          package=(*-chromium.zip)
           if (( ${#package[@]} != 1 )); then
             echo "::error::Expected one package for Chromium, but found ${#package[@]}."
             exit 1
@@ -177,8 +176,7 @@ jobs:
             fi
           done
           shopt -s nullglob
-          # Omnibrowser before 0.6.0 names the package for Chromium -chrome.zip.
-          package=(*-chromium.zip *-chrome.zip)
+          package=(*-chromium.zip)
           if (( ${#package[@]} != 1 )); then
             echo "::error::Expected one package for Chromium, but found ${#package[@]}."
             exit 1
