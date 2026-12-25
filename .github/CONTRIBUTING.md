@@ -7,18 +7,18 @@ This document lays out the basic principles which govern contributions to this p
 1. Clone the repository: `git clone https://github.com/SgtSwagrid/<repository-name>.git`.
 2. Create a feature branch: `git switch -c feature_<description>`.
 3. Make your changes (use of [IntelliJ IDEA](https://www.jetbrains.com/idea/) is recommended but not required).
-4. Reformat the code according to our style rules: `sbt scalafmtAll`.
+4. Reformat the code according to our style rules: `sbt scalafmtRepo`.
 5. Commit (`git add -A` then `git commit -m "<description>"`).
 6. Push your changes, either to this repository directly if you have write access, or to a forked version of it if you don't.
 7. Create a pull request to `main`, with the title given as `[<scope>] <Description>` (e.g. `[rendering] Solved inverted colours.`).
-8. Before merging, the code must pass the build test (defined in [build-integrity.yml](./.github/workflows/build-integrity.yml)).
+8. Before merging, the code must pass the build test (defined in [build-integrity.yml](workflows/build-integrity.yml)).
 
 ## 🎩 Code Style
 
-Please see the [Code Style Guidelines](docs/STYLE_GUIDE.md) for details on our design principles and code style.
+Please see the [Code Style Guidelines](../docs/STYLE_GUIDE.md) for details on our design principles and code style.
 In brief:
 - We adhere to the principles of [functional programming](https://en.wikipedia.org/wiki/Functional_programming).
-- [Scalafmt](https://scalameta.org/scalafmt/) will automatically reformat your code for you with `sbt scalafmtAll`.
+- [Scalafmt](https://scalameta.org/scalafmt/) will automatically reformat your code for you with `sbt scalafmtRepo`.
 
 ## 🌳 Branching Strategy
 
@@ -45,7 +45,7 @@ Variables and secrets are added under **Settings → Secrets and variables → A
 
 #### Chrome Web Store
 
-1. In the [Developer Dashboard](https://chrome.google.com/webstore/devconsole), add a new item from the `-chromium.zip` attached to a release (`-chrome.zip` before Omnibrowser 0.6.0), complete its **Store listing** and **Privacy** tabs, and submit it for review.
+1. In the [Developer Dashboard](https://chrome.google.com/webstore/devconsole), add a new item from the `-chromium.zip` attached to a release, complete its **Store listing** and **Privacy** tabs, and submit it for review.
 2. Add the variable `CHROME_EXTENSION_ID`: the item's ID, shown in the dashboard.
 3. Unless they are already set, add the secrets:
    - `CHROME_PUBLISHER_ID`: the publisher's ID, a UUID shown in the dashboard's settings and in its address, after `/devconsole/`.
@@ -57,7 +57,7 @@ Variables and secrets are added under **Settings → Secrets and variables → A
 
 Edge runs the same package as Chrome.
 
-1. In [Partner Center](https://partner.microsoft.com/dashboard/microsoftedge/overview), registering as an Edge developer if need be (it is free), create a new extension from the `-chromium.zip` attached to a release (`-chrome.zip` before Omnibrowser 0.6.0), complete its **Availability**, **Properties** and **Store listings**, and publish it.
+1. In [Partner Center](https://partner.microsoft.com/dashboard/microsoftedge/overview), registering as an Edge developer if need be (it is free), create a new extension from the `-chromium.zip` attached to a release, complete its **Availability**, **Properties** and **Store listings**, and publish it.
 2. Add the variable `EDGE_PRODUCT_ID`: the extension's product ID, shown on its **Extension overview** page, and in its address after `microsoftedge/`.
 3. Unless they are already set, add the secrets `EDGE_CLIENT_ID` and `EDGE_API_KEY`, from **Create API credentials** on Partner Center's **Microsoft Edge → Publish API** page, as [Microsoft describes](https://learn.microsoft.com/microsoft-edge/extensions/update/api/using-addons-api).
    Each API key expires after 72 days, as that page shows, and Microsoft emails before it does: create a new one there and replace `EDGE_API_KEY`, or publishing fails.
