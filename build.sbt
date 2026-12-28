@@ -34,7 +34,7 @@ scalacOptions ++= Seq(
 val annotatedTextFormatCommit = "9f779af3abf8a259feceec2866e9f3169b21eda6"
 val irisCommit                = "c2f5e274a1a914aea2281334efee54b6f6781b3f"
 val megalingualCommit         = "113f321c855535b7c729d62081c2648e2267c31b"
-val omnibrowserCommit         = "8c22bc459ac95c942fdeb62e585ca8acab1d5d60"
+val omnibrowserCommit         = "79c0de716f9f48d57058f146165cb59072e7487a"
 
 def annotatedTextFormat(id: String) = Sources.project(
   "SgtSwagrid/annotated-text-format",
@@ -81,5 +81,10 @@ lazy val `codeswitch` = project
     packagePrefix := "com.alecdorrington.codeswitch",
     libraryDependencies +=
       "org.typelevel" %% "munit-cats-effect" % "2.2.1" % Test,
-    ScalaUnidoc / unidoc / scalacOptions ++= Seq("-project", "Codeswitch"),
+    // sbt already names the project to Scaladoc, after its artifact, so that
+    // name is replaced: an option given twice is warned of.
+    ScalaUnidoc / unidoc / scalacOptions ~= { options =>
+      val (before, after) = options.span(_ != "-project")
+      before ++ Seq("-project", "Codeswitch") ++ after.drop(2)
+    },
   )
